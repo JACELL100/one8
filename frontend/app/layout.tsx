@@ -1,5 +1,16 @@
 import type { Metadata } from 'next'
+import { Inter, Playfair_Display } from 'next/font/google'
 import './globals.css'
+
+const bodyFont = Inter({
+  subsets: ['latin'],
+  variable: '--font-body',
+})
+
+const displayFont = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-display',
+})
 
 export const metadata: Metadata = {
   title: 'One8 Patina Lab | Leather Aging Intelligence Platform',
@@ -17,7 +28,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className="font-body">
+      <body className={`${bodyFont.variable} ${displayFont.variable} font-body`}>
         {children}
       </body>
     </html>

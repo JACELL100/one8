@@ -36,18 +36,18 @@ export default function BusinessDashboard() {
   }
 
   const MetricCard = ({ title, value, subtitle, trend, icon }: any) => (
-    <div className="glass p-6 rounded-xl hover-glow">
-      <div className="flex items-start justify-between mb-3">
-        <div className="text-3xl">{icon}</div>
+    <div className="premium-card hover-glow rounded-[1.5rem] p-6">
+      <div className="mb-4 flex items-start justify-between">
+        <div className="text-xs uppercase tracking-[0.18em] text-patina-cream/42">{icon}</div>
         {trend && (
-          <div className="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-bold rounded-full">
+          <div className="rounded-full bg-emerald-500/14 px-3 py-1 text-xs font-bold text-emerald-300">
             +{trend}%
           </div>
         )}
       </div>
-      <div className="text-3xl font-bold text-patina-gold mb-1">{value}</div>
-      <div className="text-patina-cream font-medium mb-1">{title}</div>
-      <div className="text-patina-cream/60 text-sm">{subtitle}</div>
+      <div className="mb-1 text-3xl font-semibold text-patina-ivory">{value}</div>
+      <div className="mb-1 font-medium text-patina-cream">{title}</div>
+      <div className="text-sm leading-7 text-patina-cream/56">{subtitle}</div>
     </div>
   )
 
@@ -55,8 +55,8 @@ export default function BusinessDashboard() {
     return (
       <div className="container mx-auto px-6">
         <div className="text-center">
-          <div className="shimmer w-64 h-8 rounded mx-auto mb-4"></div>
-          <div className="shimmer w-96 h-4 rounded mx-auto"></div>
+          <div className="mx-auto mb-4 h-8 w-64 rounded shimmer"></div>
+          <div className="mx-auto h-4 w-96 rounded shimmer"></div>
         </div>
       </div>
     )
@@ -71,11 +71,12 @@ export default function BusinessDashboard() {
         transition={{ duration: 0.6 }}
       >
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-display text-5xl md:text-6xl font-bold text-gold-gradient mb-6">
-            📊 Business Impact Dashboard
+        <div className="mb-16 text-center">
+          <div className="eyebrow mb-6">Business Impact</div>
+          <h2 className="section-title mb-6">
+            Premium experience, measurable results.
           </h2>
-          <p className="text-patina-cream/70 text-lg max-w-3xl mx-auto">
+          <p className="section-copy mx-auto max-w-3xl">
             How Patina Lab drives conversion, reduces returns, and creates community engagement 
             that no competitor can match.
           </p>
@@ -86,29 +87,29 @@ export default function BusinessDashboard() {
           <>
             {/* Conversion Metrics */}
             <div className="mb-12">
-              <h3 className="text-2xl font-bold text-patina-cream mb-6">💰 Revenue Impact</h3>
-              <div className="grid md:grid-cols-4 gap-6">
+              <h3 className="mb-6 font-display text-3xl text-patina-ivory">Revenue Impact</h3>
+              <div className="grid gap-6 md:grid-cols-4">
                 <MetricCard
-                  icon="🎯"
+                  icon="baseline"
                   title="Baseline Conversion"
                   value={`${overview.conversion_metrics.baseline_conversion_rate}%`}
                   subtitle="Without Patina Lab"
                 />
                 <MetricCard
-                  icon="🚀"
+                  icon="uplift"
                   title="With Patina Lab"
                   value={`${overview.conversion_metrics.with_patina_lab}%`}
                   subtitle="Active users"
                   trend={overview.conversion_metrics.uplift_percentage.toFixed(0)}
                 />
                 <MetricCard
-                  icon="💎"
+                  icon="sales"
                   title="Additional Sales"
                   value={overview.conversion_metrics.additional_sales.toLocaleString()}
                   subtitle="Units moved"
                 />
                 <MetricCard
-                  icon="💵"
+                  icon="revenue"
                   title="Revenue Impact"
                   value={`₹${(overview.conversion_metrics.revenue_impact_inr / 1000000).toFixed(1)}M`}
                   subtitle="In additional revenue"
@@ -118,28 +119,28 @@ export default function BusinessDashboard() {
 
             {/* Engagement Metrics */}
             <div className="mb-12">
-              <h3 className="text-2xl font-bold text-patina-cream mb-6">🔥 Engagement Metrics</h3>
-              <div className="grid md:grid-cols-4 gap-6">
+              <h3 className="mb-6 font-display text-3xl text-patina-ivory">Engagement Metrics</h3>
+              <div className="grid gap-6 md:grid-cols-4">
                 <MetricCard
-                  icon="⏱️"
+                  icon="time"
                   title="Avg. Time on Site"
                   value={`${Math.floor(overview.engagement_metrics.avg_time_on_site_seconds / 60)}m ${overview.engagement_metrics.avg_time_on_site_seconds % 60}s`}
                   subtitle="5x industry average"
                 />
                 <MetricCard
-                  icon="🔬"
+                  icon="sessions"
                   title="Patina Lab Sessions"
                   value={overview.engagement_metrics.patina_lab_sessions.toLocaleString()}
                   subtitle="Users exploring timeline"
                 />
                 <MetricCard
-                  icon="🌧️"
+                  icon="care"
                   title="Care Plans Generated"
                   value={overview.engagement_metrics.care_plans_generated.toLocaleString()}
                   subtitle="Personalized plans"
                 />
                 <MetricCard
-                  icon="🔁"
+                  icon="repeat"
                   title="Repeat Visitor Rate"
                   value={`${overview.engagement_metrics.repeat_visitor_rate}%`}
                   subtitle="Come back for care tips"
@@ -149,30 +150,30 @@ export default function BusinessDashboard() {
 
             {/* Return Reduction */}
             <div className="mb-12">
-              <div className="glass p-8 rounded-xl">
-                <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div className="premium-panel rounded-[2rem] p-8 md:p-10">
+                <div className="grid items-center gap-8 md:grid-cols-2">
                   <div>
-                    <h3 className="text-2xl font-bold text-patina-cream mb-4">
-                      📦 Return Reduction
+                    <h3 className="mb-4 font-display text-3xl text-patina-ivory">
+                      Return Reduction
                     </h3>
                     <div className="space-y-4">
                       <div>
-                        <div className="text-patina-cream/60 text-sm mb-1">Baseline Return Rate</div>
+                        <div className="mb-1 text-sm text-patina-cream/50">Baseline Return Rate</div>
                         <div className="text-4xl font-bold text-red-400">
                           {overview.return_reduction.baseline_return_rate}%
                         </div>
                       </div>
                       <div>
-                        <div className="text-patina-cream/60 text-sm mb-1">With Patina Education</div>
-                        <div className="text-4xl font-bold text-green-400">
+                        <div className="mb-1 text-sm text-patina-cream/50">With Patina Education</div>
+                        <div className="text-4xl font-bold text-emerald-300">
                           {overview.return_reduction.with_patina_education}%
                         </div>
                       </div>
-                      <div className="pt-4 border-t border-patina-grey">
-                        <div className="text-patina-gold font-bold text-lg mb-2">
+                      <div className="border-t border-white/8 pt-4">
+                        <div className="mb-2 text-lg font-bold text-patina-gold-soft">
                           {overview.return_reduction.reduction_percentage.toFixed(1)}% Reduction
                         </div>
-                        <div className="text-patina-cream/70 text-sm">
+                        <div className="text-sm leading-7 text-patina-cream/68">
                           {overview.return_reduction.comment}
                         </div>
                       </div>
@@ -180,30 +181,30 @@ export default function BusinessDashboard() {
                   </div>
                   
                   <div>
-                    <h3 className="text-2xl font-bold text-patina-cream mb-4">
-                      😊 Customer Satisfaction
+                    <h3 className="mb-4 font-display text-3xl text-patina-ivory">
+                      Customer Satisfaction
                     </h3>
                     <div className="space-y-3">
-                      <div className="bg-patina-black/50 p-4 rounded-lg">
+                      <div className="rounded-2xl border border-white/8 bg-patina-black/42 p-4">
                         <div className="flex justify-between items-center">
                           <span className="text-patina-cream/70">NPS Score</span>
-                          <span className="text-2xl font-bold text-patina-gold">
+                          <span className="text-2xl font-bold text-patina-gold-soft">
                             {overview.post_purchase_engagement.nps_score}
                           </span>
                         </div>
                       </div>
-                      <div className="bg-patina-black/50 p-4 rounded-lg">
+                      <div className="rounded-2xl border border-white/8 bg-patina-black/42 p-4">
                         <div className="flex justify-between items-center">
                           <span className="text-patina-cream/70">Care Reminder Clicks</span>
-                          <span className="text-2xl font-bold text-patina-gold">
+                          <span className="text-2xl font-bold text-patina-gold-soft">
                             {overview.post_purchase_engagement.care_reminder_clicks.toLocaleString()}
                           </span>
                         </div>
                       </div>
-                      <div className="bg-patina-black/50 p-4 rounded-lg">
+                      <div className="rounded-2xl border border-white/8 bg-patina-black/42 p-4">
                         <div className="flex justify-between items-center">
                           <span className="text-patina-cream/70">Community Shares</span>
-                          <span className="text-2xl font-bold text-patina-gold">
+                          <span className="text-2xl font-bold text-patina-gold-soft">
                             {overview.post_purchase_engagement.community_patina_shares.toLocaleString()}
                           </span>
                         </div>
@@ -219,11 +220,11 @@ export default function BusinessDashboard() {
         {/* Patina Interest */}
         {patinaInterest && (
           <div className="mb-12">
-            <h3 className="text-2xl font-bold text-patina-cream mb-6">🔬 Most Viewed Products</h3>
-            <div className="glass p-6 rounded-xl">
+            <h3 className="mb-6 font-display text-3xl text-patina-ivory">Most Viewed Products</h3>
+            <div className="premium-panel rounded-[1.75rem] p-6">
               <div className="space-y-3">
                 {patinaInterest.most_viewed_products.map((product: any, idx: number) => (
-                  <div key={idx} className="flex items-center justify-between p-4 bg-patina-black/30 rounded-lg">
+                  <div key={idx} className="flex flex-col gap-4 rounded-2xl border border-white/8 bg-patina-black/30 p-4 md:flex-row md:items-center md:justify-between">
                     <div className="flex items-center gap-4">
                       <div className="text-2xl font-bold text-patina-gold/50">#{idx + 1}</div>
                       <div>
@@ -234,15 +235,15 @@ export default function BusinessDashboard() {
                     <div className="flex items-center gap-8 text-sm">
                       <div>
                         <div className="text-patina-cream/60">Views</div>
-                        <div className="text-patina-gold font-bold">{product.views.toLocaleString()}</div>
+                        <div className="font-bold text-patina-gold-soft">{product.views.toLocaleString()}</div>
                       </div>
                       <div>
                         <div className="text-patina-cream/60">Avg. Time</div>
-                        <div className="text-patina-gold font-bold">{product.avg_time_spent_seconds}s</div>
+                        <div className="font-bold text-patina-gold-soft">{product.avg_time_spent_seconds}s</div>
                       </div>
                       <div>
                         <div className="text-patina-cream/60">Conversion</div>
-                        <div className="text-green-400 font-bold">{product.conversion_rate}%</div>
+                        <div className="font-bold text-emerald-300">{product.conversion_rate}%</div>
                       </div>
                     </div>
                   </div>
@@ -255,47 +256,47 @@ export default function BusinessDashboard() {
         {/* UGC Potential */}
         {ugcMetrics && (
           <div className="mb-12">
-            <h3 className="text-2xl font-bold text-patina-cream mb-6">📱 Viral & UGC Potential</h3>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="glass p-6 rounded-xl">
-                <h4 className="text-lg font-semibold text-patina-cream mb-4">Social Shares</h4>
+            <h3 className="mb-6 font-display text-3xl text-patina-ivory">Viral & UGC Potential</h3>
+            <div className="grid gap-6 md:grid-cols-3">
+              <div className="premium-card rounded-[1.5rem] p-6">
+                <h4 className="mb-4 text-lg font-semibold text-patina-ivory">Social Shares</h4>
                 <div className="space-y-3">
                   {Object.entries(ugcMetrics.patina_journey_shares).map(([platform, count]: [string, any]) => (
                     <div key={platform} className="flex justify-between items-center">
                       <span className="text-patina-cream/70 capitalize">{platform}</span>
-                      <span className="text-patina-gold font-bold">{count}</span>
+                      <span className="font-bold text-patina-gold-soft">{count}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="glass p-6 rounded-xl">
-                <h4 className="text-lg font-semibold text-patina-cream mb-4">Viral Metrics</h4>
+              <div className="premium-card rounded-[1.5rem] p-6">
+                <h4 className="mb-4 text-lg font-semibold text-patina-ivory">Viral Metrics</h4>
                 <div className="space-y-3">
                   <div>
-                    <div className="text-patina-cream/60 text-sm mb-1">Viral Potential Score</div>
-                    <div className="text-3xl font-bold text-patina-gold">
+                    <div className="mb-1 text-sm text-patina-cream/50">Viral Potential Score</div>
+                    <div className="text-3xl font-bold text-patina-gold-soft">
                       {ugcMetrics.viral_potential_score}/10
                     </div>
                   </div>
                   <div>
-                    <div className="text-patina-cream/60 text-sm mb-1">Organic Reach</div>
-                    <div className="text-2xl font-bold text-patina-gold">
+                    <div className="mb-1 text-sm text-patina-cream/50">Organic Reach</div>
+                    <div className="text-2xl font-bold text-patina-gold-soft">
                       {(ugcMetrics.estimated_organic_reach / 1000).toFixed(1)}K
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="glass p-6 rounded-xl">
-                <h4 className="text-lg font-semibold text-patina-cream mb-4">Community Building</h4>
+              <div className="premium-card rounded-[1.5rem] p-6">
+                <h4 className="mb-4 text-lg font-semibold text-patina-ivory">Community Building</h4>
                 <div className="space-y-3">
                   {Object.entries(ugcMetrics.community_building).map(([key, value]: [string, any]) => (
                     <div key={key}>
-                      <div className="text-patina-cream/60 text-sm mb-1 capitalize">
+                      <div className="mb-1 text-sm capitalize text-patina-cream/50">
                         {key.replace(/_/g, ' ')}
                       </div>
-                      <div className="text-xl font-bold text-patina-gold">{value}</div>
+                      <div className="text-xl font-bold text-patina-gold-soft">{value}</div>
                     </div>
                   ))}
                 </div>
@@ -305,29 +306,29 @@ export default function BusinessDashboard() {
         )}
 
         {/* Why This Matters for Hiring */}
-        <div className="glass p-8 rounded-xl">
-          <h3 className="text-2xl font-bold text-patina-cream mb-6 text-center">
-            🎯 Why This Project Matters for One8 Select
+        <div className="premium-panel rounded-[2rem] p-8 md:p-10">
+          <h3 className="mb-6 text-center font-display text-3xl text-patina-ivory">
+            Why This Project Matters for One8 Select
           </h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="text-center">
-              <div className="text-4xl mb-3">💎</div>
-              <div className="font-semibold text-patina-gold mb-2">Justifies Premium Pricing</div>
-              <div className="text-patina-cream/70 text-sm">
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="premium-card rounded-[1.5rem] p-6 text-center">
+              <div className="mb-2 text-xs uppercase tracking-[0.18em] text-patina-gold/72">Pricing</div>
+              <div className="mb-2 font-semibold text-patina-gold-soft">Justifies Premium Pricing</div>
+              <div className="text-sm leading-7 text-patina-cream/68">
                 Visual proof that ₹7,000+ shoes become MORE valuable, not less
               </div>
             </div>
-            <div className="text-center">
-              <div className="text-4xl mb-3">🔁</div>
-              <div className="font-semibold text-patina-gold mb-2">Post-Purchase Engagement</div>
-              <div className="text-patina-cream/70 text-sm">
+            <div className="premium-card rounded-[1.5rem] p-6 text-center">
+              <div className="mb-2 text-xs uppercase tracking-[0.18em] text-patina-gold/72">Retention</div>
+              <div className="mb-2 font-semibold text-patina-gold-soft">Post-Purchase Engagement</div>
+              <div className="text-sm leading-7 text-patina-cream/68">
                 Care reminders keep customers coming back, creating repeat purchases
               </div>
             </div>
-            <div className="text-center">
-              <div className="text-4xl mb-3">🚀</div>
-              <div className="font-semibold text-patina-gold mb-2">First-Mover Advantage</div>
-              <div className="text-patina-cream/70 text-sm">
+            <div className="premium-card rounded-[1.5rem] p-6 text-center">
+              <div className="mb-2 text-xs uppercase tracking-[0.18em] text-patina-gold/72">Positioning</div>
+              <div className="mb-2 font-semibold text-patina-gold-soft">First-Mover Advantage</div>
+              <div className="text-sm leading-7 text-patina-cream/68">
                 No footwear brand in India (or globally) is doing this
               </div>
             </div>

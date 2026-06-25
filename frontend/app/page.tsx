@@ -33,39 +33,50 @@ export default function Home() {
   }, [])
 
   return (
-    <main className="relative pt-20">
+    <main className="relative overflow-hidden pt-24">
       <Navigation activeSection={activeSection} />
       
-      <section id="hero">
+      <section id="hero" className="section-shell">
         <Hero />
       </section>
 
-      <section id="patina" className="section-padding">
+      <section id="patina" className="section-shell section-padding">
         <PatinaLab />
       </section>
 
-      <section id="care" className="section-padding bg-patina-charcoal">
+      <section
+        id="care"
+        className="section-shell section-padding border-y border-white/6 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))]"
+      >
         <ClimateCare />
       </section>
 
-      <section id="leather" className="section-padding">
+      <section id="leather" className="section-shell section-padding">
         <LeatherDNA />
       </section>
 
-      <section id="dashboard" className="section-padding bg-patina-charcoal">
+      <section
+        id="dashboard"
+        className="section-shell section-padding border-y border-white/6 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))]"
+      >
         <BusinessDashboard />
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-patina-grey py-12">
-        <div className="container mx-auto px-6 text-center">
-          <div className="text-patina-gold font-display text-2xl mb-4">One8 Patina Lab</div>
-          <p className="text-patina-cream/60 text-sm mb-6">
-            The World's First Leather Aging & Lifecycle Intelligence Platform
-          </p>
-          <p className="text-patina-cream/40 text-xs">
+      <footer className="border-t border-white/8 py-14">
+        <div className="container mx-auto px-6">
+          <div className="premium-panel mx-auto max-w-4xl rounded-[2rem] px-8 py-10 text-center">
+            <div className="mb-4 font-display text-3xl text-patina-ivory">One8 Patina Lab</div>
+            <p className="mx-auto mb-6 max-w-2xl text-sm uppercase tracking-[0.18em] text-patina-gold/75">
+              The world&apos;s first leather aging and lifecycle intelligence platform
+            </p>
+            <p className="mx-auto max-w-2xl text-base leading-8 text-patina-cream/55">
+              A premium digital experience designed to make craftsmanship, aftercare, and long-term ownership feel more valuable from the very first visit.
+            </p>
+            <p className="mt-8 text-xs uppercase tracking-[0.14em] text-patina-cream/35">
             Created for One8 Select • Proprietary Technology • {new Date().getFullYear()}
-          </p>
+            </p>
+          </div>
         </div>
       </footer>
     </main>

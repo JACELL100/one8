@@ -46,8 +46,8 @@ export default function LeatherDNA() {
     return (
       <div className="container mx-auto px-6">
         <div className="text-center">
-          <div className="shimmer w-64 h-8 rounded mx-auto mb-4"></div>
-          <div className="shimmer w-96 h-4 rounded mx-auto"></div>
+          <div className="mx-auto mb-4 h-8 w-64 rounded shimmer"></div>
+          <div className="mx-auto h-4 w-96 rounded shimmer"></div>
         </div>
       </div>
     )
@@ -62,18 +62,19 @@ export default function LeatherDNA() {
         transition={{ duration: 0.6 }}
       >
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-display text-5xl md:text-6xl font-bold text-gold-gradient mb-6">
-            📖 Leather DNA Encyclopedia
+        <div className="mb-16 text-center">
+          <div className="eyebrow mb-6">Leather DNA</div>
+          <h2 className="section-title mb-6">
+            Material knowledge, presented beautifully.
           </h2>
-          <p className="text-patina-cream/70 text-lg max-w-3xl mx-auto">
+          <p className="section-copy mx-auto max-w-3xl">
             Not all leather is created equal. Understand the science behind what makes 
-            One8 Select's premium leather exceptional.
+            One8 Select&apos;s premium leather exceptional.
           </p>
         </div>
 
         {/* Leather Type Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="mb-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {leatherTypes.map((leather, idx) => (
             <motion.button
               key={leather.id}
@@ -82,21 +83,21 @@ export default function LeatherDNA() {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
               onClick={() => setSelectedLeather(leather)}
-              className={`p-6 rounded-xl text-left transition-all duration-300 ${
+              className={`premium-card rounded-[1.5rem] p-6 text-left transition-all duration-300 ${
                 selectedLeather?.id === leather.id
-                  ? 'glass border-2 border-patina-gold'
-                  : 'glass hover:border-patina-gold/50 border-2 border-transparent'
+                  ? 'border-patina-gold/40 bg-patina-gold/6'
+                  : 'hover-glow border-white/8'
               }`}
             >
-              <h3 className="text-xl font-bold text-patina-gold mb-2">{leather.name}</h3>
-              <div className="text-patina-cream/60 text-sm mb-4 line-clamp-2">
+              <h3 className="mb-2 text-xl font-semibold text-patina-ivory">{leather.name}</h3>
+              <div className="mb-4 line-clamp-2 text-sm leading-7 text-patina-cream/58">
                 {leather.description}
               </div>
               <div className="flex items-center gap-4 text-xs">
-                <div className={`font-semibold ${getDurabilityColor(leather.durability_score)}`}>
+                <div className={`font-semibold uppercase tracking-[0.12em] ${getDurabilityColor(leather.durability_score)}`}>
                   Durability: {leather.durability_score}/10
                 </div>
-                <div className={`font-semibold ${getDifficultyColor(leather.care_difficulty)}`}>
+                <div className={`font-semibold uppercase tracking-[0.12em] ${getDifficultyColor(leather.care_difficulty)}`}>
                   Care: {leather.care_difficulty}
                 </div>
               </div>
@@ -110,24 +111,27 @@ export default function LeatherDNA() {
             key={selectedLeather.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="glass p-8 rounded-2xl"
+            className="premium-panel rounded-[2rem] p-8 md:p-10"
           >
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid gap-8 md:grid-cols-2">
               {/* Left Column: Description & Aging */}
               <div>
-                <h3 className="text-3xl font-display font-bold text-patina-gold mb-4">
+                <div className="mb-3 text-xs uppercase tracking-[0.18em] text-patina-gold/72">
+                  Selected profile
+                </div>
+                <h3 className="mb-4 font-display text-4xl text-patina-ivory">
                   {selectedLeather.name} Leather
                 </h3>
                 
-                <p className="text-patina-cream/80 mb-6 leading-relaxed">
+                <p className="mb-6 leading-8 text-patina-cream/78">
                   {selectedLeather.description}
                 </p>
 
                 <div className="mb-6">
-                  <h4 className="text-lg font-semibold text-patina-cream mb-3">
+                  <h4 className="mb-3 text-lg font-semibold text-patina-ivory">
                     Aging Behavior
                   </h4>
-                  <p className="text-patina-cream/70 leading-relaxed">
+                  <p className="leading-8 text-patina-cream/66">
                     {selectedLeather.aging_behavior}
                   </p>
                 </div>
@@ -135,16 +139,16 @@ export default function LeatherDNA() {
                 {/* Characteristics */}
                 {selectedLeather.characteristics && (
                   <div>
-                    <h4 className="text-lg font-semibold text-patina-cream mb-3">
+                    <h4 className="mb-3 text-lg font-semibold text-patina-ivory">
                       Key Characteristics
                     </h4>
                     <div className="grid grid-cols-2 gap-3">
                       {Object.entries(selectedLeather.characteristics).map(([key, value]: [string, any]) => (
-                        <div key={key} className="bg-patina-black/50 p-3 rounded-lg">
-                          <div className="text-patina-cream/60 text-xs capitalize mb-1">
+                        <div key={key} className="rounded-2xl border border-white/8 bg-patina-black/42 p-4">
+                          <div className="mb-1 text-xs capitalize tracking-[0.08em] text-patina-cream/50">
                             {key.replace('_', ' ')}
                           </div>
-                          <div className="text-patina-gold font-semibold">{value}</div>
+                          <div className="font-semibold text-patina-gold-soft">{value}</div>
                         </div>
                       ))}
                     </div>
@@ -155,15 +159,15 @@ export default function LeatherDNA() {
               {/* Right Column: Stats & Timeline */}
               <div>
                 {/* Stats Grid */}
-                <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="bg-patina-black/50 p-4 rounded-lg">
-                    <div className="text-patina-cream/60 text-sm mb-2">Durability Score</div>
+                <div className="mb-6 grid grid-cols-2 gap-4">
+                  <div className="rounded-2xl border border-white/8 bg-patina-black/42 p-5">
+                    <div className="mb-2 text-sm text-patina-cream/50">Durability Score</div>
                     <div className={`text-3xl font-bold ${getDurabilityColor(selectedLeather.durability_score)}`}>
                       {selectedLeather.durability_score}/10
                     </div>
                   </div>
-                  <div className="bg-patina-black/50 p-4 rounded-lg">
-                    <div className="text-patina-cream/60 text-sm mb-2">Care Difficulty</div>
+                  <div className="rounded-2xl border border-white/8 bg-patina-black/42 p-5">
+                    <div className="mb-2 text-sm text-patina-cream/50">Care Difficulty</div>
                     <div className={`text-2xl font-bold ${getDifficultyColor(selectedLeather.care_difficulty)}`}>
                       {selectedLeather.care_difficulty}
                     </div>
@@ -173,20 +177,20 @@ export default function LeatherDNA() {
                 {/* Patina Stages */}
                 {selectedLeather.patina_stages && (
                   <div>
-                    <h4 className="text-lg font-semibold text-patina-cream mb-4">
+                    <h4 className="mb-4 text-lg font-semibold text-patina-ivory">
                       Patina Journey
                     </h4>
                     <div className="space-y-3">
                       {Object.entries(selectedLeather.patina_stages).map(([stage, description]: [string, any]) => (
-                        <div key={stage} className="border-l-2 border-patina-gold pl-4 py-2">
-                          <div className="text-patina-gold font-semibold text-sm uppercase mb-1">
+                        <div key={stage} className="rounded-2xl border border-white/8 bg-white/[0.02] px-4 py-4">
+                          <div className="mb-1 text-sm font-semibold uppercase tracking-[0.12em] text-patina-gold-soft">
                             {stage === 'new' ? 'Brand New' : 
                              stage === '3months' ? '3 Months' :
                              stage === '6months' ? '6 Months' :
                              stage === '1year' ? '1 Year' :
                              stage === '3years' ? '3 Years' : stage}
                           </div>
-                          <div className="text-patina-cream/70 text-sm">{description}</div>
+                          <div className="text-sm leading-7 text-patina-cream/68">{description}</div>
                         </div>
                       ))}
                     </div>
@@ -196,36 +200,33 @@ export default function LeatherDNA() {
             </div>
 
             {/* Why It Matters */}
-            <div className="mt-8 pt-8 border-t border-patina-grey">
-              <h4 className="text-lg font-semibold text-patina-cream mb-4">
+            <div className="mt-8 border-t border-white/8 pt-8">
+              <h4 className="mb-4 text-lg font-semibold text-patina-ivory">
                 Why {selectedLeather.name} Matters
               </h4>
-              <div className="grid md:grid-cols-3 gap-4">
-                <div className="flex items-start gap-3">
-                  <span className="text-2xl">💎</span>
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="premium-card rounded-[1.5rem] p-5">
                   <div>
-                    <div className="text-patina-gold font-semibold mb-1">Premium Quality</div>
-                    <div className="text-patina-cream/70 text-sm">
+                    <div className="mb-1 text-patina-gold font-semibold">Premium Quality</div>
+                    <div className="text-sm leading-7 text-patina-cream/68">
                       {selectedLeather.durability_score >= 9 ? 'Exceptional' : 
                        selectedLeather.durability_score >= 7 ? 'High-quality' : 'Quality'} materials 
                       that justify the investment
                     </div>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <span className="text-2xl">⏳</span>
+                <div className="premium-card rounded-[1.5rem] p-5">
                   <div>
-                    <div className="text-patina-gold font-semibold mb-1">Ages Beautifully</div>
-                    <div className="text-patina-cream/70 text-sm">
+                    <div className="mb-1 text-patina-gold font-semibold">Ages Beautifully</div>
+                    <div className="text-sm leading-7 text-patina-cream/68">
                       Develops unique character impossible to replicate
                     </div>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <span className="text-2xl">🌍</span>
+                <div className="premium-card rounded-[1.5rem] p-5">
                   <div>
-                    <div className="text-patina-gold font-semibold mb-1">Sustainable Choice</div>
-                    <div className="text-patina-cream/70 text-sm">
+                    <div className="mb-1 text-patina-gold font-semibold">Sustainable Choice</div>
+                    <div className="text-sm leading-7 text-patina-cream/68">
                       One quality pair beats 10 cheap replacements
                     </div>
                   </div>
